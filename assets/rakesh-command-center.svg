@@ -1,0 +1,368 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 520" width="1400" height="520" role="img" aria-label="Rakesh Bhakre animated cyberpunk engineering command center">
+  <title>RAKESH BHAKRE — Cyberpunk Engineering Command Center</title>
+  <desc>An animated neon command center featuring an orbital core, live project telemetry, backend, appsec, and applied AI systems.</desc>
+  <defs>
+    <linearGradient id="space" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="50%" stop-color="#0A102B"/>
+      <stop offset="100%" stop-color="#160B2F"/>
+    </linearGradient>
+    <linearGradient id="neonLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F5D4"/>
+      <stop offset="35%" stop-color="#00BBF9"/>
+      <stop offset="70%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#F15BB5"/>
+    </linearGradient>
+    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#BFFFF5"/>
+      <stop offset="100%" stop-color="#00F5D4"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F5D4"/>
+      <stop offset="55%" stop-color="#00BBF9"/>
+      <stop offset="100%" stop-color="#F15BB5"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1638" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#060B1E" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="scanH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00F5D4" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00F5D4" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#00F5D4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="scanV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F15BB5" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#F15BB5" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#F15BB5" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="auraCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00F5D4" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#00BBF9" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#050816" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="auraLeft" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00BBF9" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#050816" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="auraRight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F15BB5" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#050816" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="microgrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#7DD3FC" stroke-width="0.6" stroke-opacity="0.09"/>
+    </pattern>
+    <filter id="glowLg" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowSm" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="screenClip">
+      <rect x="30" y="64" width="1340" height="390" rx="20"/>
+    </clipPath>
+    <clipPath id="waveClip">
+      <rect x="1032" y="384" width="282" height="34" rx="4"/>
+    </clipPath>
+    <style>
+      .mono { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+      .sans { font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; }
+      @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+      @keyframes dashMove { to { stroke-dashoffset: -160; } }
+      @keyframes scanMoveY { 0% { transform: translateY(-80px); } 100% { transform: translateY(480px); } }
+      @keyframes scanMoveX { 0% { transform: translateX(-100px); } 100% { transform: translateX(1420px); } }
+      @keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+      @keyframes twinkle { 0%,100% { opacity: 0.15; } 50% { opacity: 0.9; } }
+      @keyframes floatA { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+      @keyframes floatB { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(5px); } }
+      @keyframes blink { 0%,48% { opacity: 1; } 50%,100% { opacity: 0.1; } }
+      @keyframes waveRun { 0% { transform: translateX(0px); } 100% { transform: translateX(-96px); } }
+      @keyframes cycle1 { 0%,22% { opacity: 1; } 26%,100% { opacity: 0; } }
+      @keyframes cycle2 { 0%,24% { opacity: 0; } 28%,47% { opacity: 1; } 51%,100% { opacity: 0; } }
+      @keyframes cycle3 { 0%,49% { opacity: 0; } 53%,72% { opacity: 1; } 76%,100% { opacity: 0; } }
+      @keyframes cycle4 { 0%,74% { opacity: 0; } 78%,96% { opacity: 1; } 100% { opacity: 0; } }
+      .spin1 { transform-origin: 700px 258px; animation: spinCW 18s linear infinite; }
+      .spin2 { transform-origin: 700px 258px; animation: spinCCW 26s linear infinite; }
+      .spin3 { transform-origin: 700px 258px; animation: spinCW 11s linear infinite; }
+      .orbitDot { transform-origin: 700px 258px; animation: spinCW 7.5s linear infinite; }
+      .orbitDot2 { transform-origin: 700px 258px; animation: spinCCW 10.5s linear infinite; }
+      .dash { stroke-dasharray: 7 11; animation: dashMove 7s linear infinite; }
+      .dashFast { stroke-dasharray: 4 8; animation: dashMove 3.2s linear infinite; }
+      .scanY { animation: scanMoveY 5.8s linear infinite; }
+      .scanX { animation: scanMoveX 9s linear infinite; }
+      .p { animation: pulse 2.2s ease-in-out infinite; }
+      .t1 { animation: twinkle 3.1s ease-in-out infinite; }
+      .t2 { animation: twinkle 4.3s ease-in-out 1.1s infinite; }
+      .t3 { animation: twinkle 2.7s ease-in-out 0.6s infinite; }
+      .flA { animation: floatA 4.8s ease-in-out infinite; }
+      .flB { animation: floatB 5.4s ease-in-out 0.8s infinite; }
+      .cur { animation: blink 1.05s infinite; }
+      .wave { animation: waveRun 3.2s linear infinite; }
+      .r1 { animation: cycle1 12s infinite; }
+      .r2 { animation: cycle2 12s infinite; }
+      .r3 { animation: cycle3 12s infinite; }
+      .r4 { animation: cycle4 12s infinite; }
+      @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; } }
+    </style>
+  </defs>
+
+  <!-- Outer Bezel -->
+  <rect x="4" y="4" width="1392" height="512" rx="28" fill="url(#space)"/>
+  <rect x="4" y="4" width="1392" height="512" rx="28" fill="none" stroke="url(#neonLine)" stroke-width="2" opacity="0.8"/>
+
+  <!-- Top Bezel HUD -->
+  <circle class="p" cx="44" cy="36" r="5" fill="#00F5D4" filter="url(#glowSm)"/>
+  <text x="60" y="41" fill="#00F5D4" font-size="13.5" font-weight="700" letter-spacing="2.4" class="mono">RAKESH.BHAKRE // ENGINEERING COMMAND CENTER</text>
+  <text x="1334" y="41" fill="#94A3B8" font-size="12" letter-spacing="1.4" class="mono" text-anchor="end">SYS.ID: RB-SDE26  ·  NAVI MUMBAI, IN</text>
+  <circle class="p" cx="1352" cy="36" r="4.5" fill="#F15BB5" filter="url(#glowSm)"/>
+
+  <!-- Inner Screen Container -->
+  <rect x="30" y="64" width="1340" height="390" rx="20" fill="#060B1E" stroke="#1E2F60" stroke-width="1.6"/>
+
+  <g clip-path="url(#screenClip)">
+    <!-- Ambient Nebulae & Microgrid -->
+    <rect x="30" y="64" width="1340" height="390" fill="url(#microgrid)"/>
+    <circle cx="250" cy="180" r="300" fill="url(#auraLeft)"/>
+    <circle cx="700" cy="258" r="290" fill="url(#auraCyan)"/>
+    <circle cx="1150" cy="300" r="300" fill="url(#auraRight)"/>
+
+    <!-- Subtle Perspective Cyber Horizon Floor -->
+    <g opacity="0.18" stroke="#00BBF9" stroke-width="0.9">
+      <line x1="30" y1="382" x2="1370" y2="382"/>
+      <line x1="30" y1="406" x2="1370" y2="406"/>
+      <line x1="30" y1="432" x2="1370" y2="432"/>
+      <line x1="700" y1="360" x2="80" y2="454"/>
+      <line x1="700" y1="360" x2="310" y2="454"/>
+      <line x1="700" y1="360" x2="520" y2="454"/>
+      <line x1="700" y1="360" x2="700" y2="454"/>
+      <line x1="700" y1="360" x2="880" y2="454"/>
+      <line x1="700" y1="360" x2="1090" y2="454"/>
+      <line x1="700" y1="360" x2="1320" y2="454"/>
+    </g>
+
+    <!-- Twinkling Stars -->
+    <circle class="t1" cx="95" cy="96" r="1.8" fill="#00F5D4"/>
+    <circle class="t2" cx="465" cy="112" r="1.6" fill="#E2E8F0"/>
+    <circle class="t3" cx="560" cy="396" r="1.8" fill="#F15BB5"/>
+    <circle class="t1" cx="855" cy="108" r="1.6" fill="#00BBF9"/>
+    <circle class="t2" cx="940" cy="410" r="1.8" fill="#A78BFA"/>
+    <circle class="t3" cx="1295" cy="92" r="1.6" fill="#00F5D4"/>
+    <circle class="t1" cx="412" cy="422" r="1.4" fill="#00BBF9"/>
+    <circle class="t2" cx="822" cy="420" r="1.5" fill="#00F5D4"/>
+    <circle class="t3" cx="562" cy="86" r="1.5" fill="#FFD166"/>
+
+    <!-- Circuit Bus Traces Radiating From Core -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M 465 186 L 520 186 L 552 214 L 580 214" stroke="#00F5D4" stroke-width="1.2" opacity="0.35"/>
+      <path class="dashFast" d="M 465 186 L 520 186 L 552 214 L 580 214" stroke="#00F5D4" stroke-width="1.6" opacity="0.85"/>
+
+      <path d="M 465 344 L 516 344 L 556 306 L 580 306" stroke="#00BBF9" stroke-width="1.2" opacity="0.35"/>
+      <path class="dash" d="M 465 344 L 516 344 L 556 306 L 580 306" stroke="#00BBF9" stroke-width="1.5" opacity="0.8"/>
+
+      <path d="M 820 202 L 856 202 L 892 146 L 930 146" stroke="#00F5D4" stroke-width="1.2" opacity="0.35"/>
+      <path class="dashFast" d="M 820 202 L 856 202 L 892 146 L 930 146" stroke="#00F5D4" stroke-width="1.6" opacity="0.85"/>
+
+      <path d="M 832 238 L 882 238 L 902 208 L 930 208" stroke="#00BBF9" stroke-width="1.2" opacity="0.32"/>
+      <path class="dash" d="M 832 238 L 882 238 L 902 208 L 930 208" stroke="#00BBF9" stroke-width="1.5" opacity="0.8"/>
+
+      <path d="M 832 280 L 880 280 L 902 272 L 930 272" stroke="#F15BB5" stroke-width="1.2" opacity="0.32"/>
+      <path class="dashFast" d="M 832 280 L 880 280 L 902 272 L 930 272" stroke="#F15BB5" stroke-width="1.5" opacity="0.8"/>
+
+      <path d="M 820 318 L 866 318 L 898 336 L 930 336" stroke="#A78BFA" stroke-width="1.2" opacity="0.32"/>
+      <path class="dash" d="M 820 318 L 866 318 L 898 336 L 930 336" stroke="#A78BFA" stroke-width="1.5" opacity="0.8"/>
+    </g>
+
+    <!-- Dual Scan Sweeps -->
+    <rect class="scanY" x="30" y="0" width="1340" height="58" fill="url(#scanH)"/>
+    <rect class="scanX" x="0" y="64" width="90" height="390" fill="url(#scanV)"/>
+
+    <!-- CENTERPIECE: HOLOGRAPHIC ORBITAL CORE (cx=700, cy=258) -->
+    <g>
+      <circle cx="700" cy="258" r="144" fill="none" stroke="#1E3A6D" stroke-width="1" stroke-dasharray="3 7"/>
+      <g class="spin1">
+        <circle cx="700" cy="258" r="126" fill="none" stroke="url(#coreGrad)" stroke-width="2.2" stroke-dasharray="58 26 24 26 42 26" opacity="0.85"/>
+        <circle cx="700" cy="132" r="4" fill="#00F5D4" filter="url(#glowSm)"/>
+        <circle cx="700" cy="384" r="3.5" fill="#F15BB5" filter="url(#glowSm)"/>
+      </g>
+      <g class="spin2">
+        <circle cx="700" cy="258" r="102" fill="none" stroke="#F15BB5" stroke-width="1.6" stroke-dasharray="14 14 40 14" opacity="0.72"/>
+        <circle cx="598" cy="258" r="3.5" fill="#A78BFA" filter="url(#glowSm)"/>
+        <circle cx="802" cy="258" r="3.5" fill="#00BBF9" filter="url(#glowSm)"/>
+      </g>
+      <g class="spin3">
+        <polygon points="700,180 767,219 767,297 700,336 633,297 633,219" fill="none" stroke="#00F5D4" stroke-width="1.2" opacity="0.45"/>
+      </g>
+      <!-- Orbiting Satellites -->
+      <g class="orbitDot">
+        <circle cx="700" cy="114" r="5" fill="#00F5D4" filter="url(#glowLg)"/>
+      </g>
+      <g class="orbitDot2">
+        <circle cx="844" cy="258" r="4" fill="#F15BB5" filter="url(#glowLg)"/>
+      </g>
+      <!-- Solid Core -->
+      <circle cx="700" cy="258" r="64" fill="#060D24" stroke="url(#coreGrad)" stroke-width="2.6" filter="url(#glowSm)"/>
+      <circle cx="700" cy="258" r="54" fill="none" stroke="#1E3A6D" stroke-width="1" stroke-dasharray="3 4"/>
+      <text x="700" y="254" fill="url(#nameGrad)" font-size="30" font-weight="900" letter-spacing="2" text-anchor="middle" class="sans">RB</text>
+      <text x="700" y="274" fill="#00F5D4" font-size="9.5" font-weight="700" letter-spacing="2.2" text-anchor="middle" class="mono">CORE // 26</text>
+      <text x="700" y="290" fill="#94A3B8" font-size="8.2" letter-spacing="1.2" text-anchor="middle" class="mono">ONLINE</text>
+      <!-- Top & Bottom Core Labels -->
+      <text x="700" y="96" fill="#64748B" font-size="9.5" font-weight="700" letter-spacing="1.8" text-anchor="middle" class="mono">PRESSURE IS A PRIVILEGE</text>
+      <text x="700" y="432" fill="#00BBF9" font-size="9.5" font-weight="700" letter-spacing="1.5" text-anchor="middle" class="mono">BUILD · SECURE · SHIP</text>
+    </g>
+
+    <!-- LEFT COMMAND WING: Identity & Live Terminal -->
+    <g transform="translate(64, 98)">
+      <!-- Operator Badge -->
+      <rect x="0" y="0" width="296" height="26" rx="5" fill="#071B2F" stroke="#00F5D4" stroke-width="1" stroke-opacity="0.72"/>
+      <circle class="p" cx="15" cy="13" r="3.5" fill="#00F5D4"/>
+      <text x="27" y="17" fill="#00F5D4" font-size="10.8" font-weight="700" letter-spacing="1.4" class="mono">B.E. CSE '26 · IGCE · MUMBAI</text>
+
+      <!-- Hero Name -->
+      <text x="0" y="86" fill="#00F5D4" font-size="58" font-weight="900" letter-spacing="2" opacity="0.22" class="sans" filter="url(#glowLg)">RAKESH</text>
+      <text x="0" y="86" fill="url(#nameGrad)" font-size="58" font-weight="900" letter-spacing="2" class="sans">RAKESH</text>
+
+      <text x="0" y="142" fill="#00BBF9" font-size="58" font-weight="900" letter-spacing="2" opacity="0.22" class="sans" filter="url(#glowLg)">BHAKRE</text>
+      <text x="0" y="142" fill="url(#nameGrad)" font-size="58" font-weight="900" letter-spacing="2" class="sans">BHAKRE</text>
+
+      <!-- Neon Rule -->
+      <rect x="0" y="156" width="180" height="3.5" rx="2" fill="url(#neonLine)"/>
+      <rect x="190" y="156" width="28" height="3.5" rx="2" fill="#00F5D4"/>
+      <rect x="226" y="156" width="10" height="3.5" rx="2" fill="#F15BB5"/>
+
+      <!-- Pure CSS Animated Role Ticker -->
+      <g transform="translate(0, 174)">
+        <rect x="0" y="0" width="398" height="28" rx="6" fill="#0F1736" stroke="#283C74" stroke-width="1"/>
+        <text x="12" y="18.5" fill="#F15BB5" font-size="11.5" font-weight="700" class="mono">&gt;</text>
+        <text class="r1 mono" x="28" y="18.5" fill="#00F5D4" font-size="11.8" font-weight="700" letter-spacing="1.0">BACKEND &amp; FULL-STACK ENGINEER</text>
+        <text class="r2 mono" x="28" y="18.5" fill="#00BBF9" font-size="11.8" font-weight="700" letter-spacing="1.0" opacity="0">APPLICATION SECURITY BUILDER</text>
+        <text class="r3 mono" x="28" y="18.5" fill="#F15BB5" font-size="11.8" font-weight="700" letter-spacing="1.0" opacity="0">COMPUTER VISION &amp; APPLIED AI</text>
+        <text class="r4 mono" x="28" y="18.5" fill="#FFD166" font-size="11.8" font-weight="700" letter-spacing="1.0" opacity="0">2x HACKATHON PODIUM FINISHER</text>
+      </g>
+
+      <!-- Floating Glass Terminal (outer translate, inner animation!) -->
+      <g transform="translate(0, 218)">
+        <g class="flA">
+          <rect x="0" y="0" width="398" height="106" rx="10" fill="url(#cardBg)" stroke="#243A73" stroke-width="1.2"/>
+          <rect x="0" y="0" width="398" height="24" rx="10" fill="#0C1738"/>
+          <rect x="0" y="14" width="398" height="10" fill="#0C1738"/>
+          <circle cx="15" cy="12" r="3.8" fill="#F15BB5"/>
+          <circle cx="29" cy="12" r="3.8" fill="#FFD166"/>
+          <circle cx="43" cy="12" r="3.8" fill="#00F5D4"/>
+          <text x="58" y="16" fill="#94A3B8" font-size="9.5" letter-spacing="1" class="mono">operator@rakesh:~</text>
+
+          <text x="14" y="46" fill="#00F5D4" font-size="11.5" font-weight="700" class="mono">$ stack --list</text>
+          <text x="14" y="65" fill="#CBD5E1" font-size="11" class="mono">java · react · node · express · fastapi</text>
+          <text x="14" y="85" fill="#00BBF9" font-size="11.5" font-weight="700" class="mono">$ status</text>
+          <text x="80" y="85" fill="#FFD166" font-size="11.5" font-weight="700" class="mono">OPEN_TO_SDE_ROLES_2026</text>
+          <rect class="cur" x="242" y="74" width="7.5" height="13" rx="1" fill="#00F5D4"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- RIGHT COMMAND WING: Floating Project Telemetry Cards -->
+    <g transform="translate(932, 92)">
+      <text x="0" y="18" fill="#00F5D4" font-size="10.8" font-weight="700" letter-spacing="1.6" class="mono">ACTIVE_DEPLOYMENTS.HUD</text>
+      <text x="396" y="18" fill="#64748B" font-size="10" letter-spacing="1" class="mono" text-anchor="end">LIVE TELEMETRY</text>
+      <line x1="0" y1="26" x2="396" y2="26" stroke="#1E2F60" stroke-width="1"/>
+
+      <!-- Node 1: GARUDX -->
+      <g transform="translate(0, 36)">
+        <g class="flA">
+          <rect x="0" y="0" width="396" height="54" rx="9" fill="url(#cardBg)" stroke="#00F5D4" stroke-opacity="0.52" stroke-width="1.1"/>
+          <rect x="0" y="0" width="5" height="54" rx="2.5" fill="#00F5D4"/>
+          <circle class="p" cx="22" cy="20" r="3.5" fill="#00F5D4"/>
+          <text x="34" y="24" fill="#F8FAFC" font-size="13.5" font-weight="700" letter-spacing="0.8" class="mono">GARUDX</text>
+          <text x="34" y="42" fill="#94A3B8" font-size="10.2" class="mono">SAST · SCA · Secrets · Node / React / Mongo</text>
+          <rect x="304" y="16" width="78" height="22" rx="5" fill="#072D2E" stroke="#00F5D4" stroke-opacity="0.5" stroke-width="0.9"/>
+          <text x="343" y="30.5" fill="#00F5D4" font-size="9.5" font-weight="700" class="mono" text-anchor="middle">ONLINE</text>
+        </g>
+      </g>
+
+      <!-- Node 2: MEZORA -->
+      <g transform="translate(0, 99)">
+        <g class="flB">
+          <rect x="0" y="0" width="396" height="54" rx="9" fill="url(#cardBg)" stroke="#00BBF9" stroke-opacity="0.52" stroke-width="1.1"/>
+          <rect x="0" y="0" width="5" height="54" rx="2.5" fill="#00BBF9"/>
+          <circle class="p" cx="22" cy="20" r="3.5" fill="#00BBF9"/>
+          <text x="34" y="24" fill="#F8FAFC" font-size="13.5" font-weight="700" letter-spacing="0.8" class="mono">MEZORA · RESTOQR</text>
+          <text x="34" y="42" fill="#94A3B8" font-size="10.2" class="mono">QR Ordering · KDS · Counter POS · GST</text>
+          <rect x="314" y="16" width="68" height="22" rx="5" fill="#082745" stroke="#00BBF9" stroke-opacity="0.5" stroke-width="0.9"/>
+          <text x="348" y="30.5" fill="#00BBF9" font-size="9.5" font-weight="700" class="mono" text-anchor="middle">LIVE</text>
+        </g>
+      </g>
+
+      <!-- Node 3: TRAFFIC CV -->
+      <g transform="translate(0, 162)">
+        <g class="flA">
+          <rect x="0" y="0" width="396" height="54" rx="9" fill="url(#cardBg)" stroke="#F15BB5" stroke-opacity="0.52" stroke-width="1.1"/>
+          <rect x="0" y="0" width="5" height="54" rx="2.5" fill="#F15BB5"/>
+          <circle class="p" cx="22" cy="20" r="3.5" fill="#F15BB5"/>
+          <text x="34" y="24" fill="#F8FAFC" font-size="13.5" font-weight="700" letter-spacing="0.8" class="mono">TRAFFIC SURVEILLANCE</text>
+          <text x="34" y="42" fill="#94A3B8" font-size="10.2" class="mono">YOLOv8 · DeepSORT · 18–22 FPS · EasyOCR</text>
+          <rect x="298" y="16" width="84" height="22" rx="5" fill="#2E0F2F" stroke="#F15BB5" stroke-opacity="0.5" stroke-width="0.9"/>
+          <text x="340" y="30.5" fill="#F15BB5" font-size="9.5" font-weight="700" class="mono" text-anchor="middle">PUBLISHED</text>
+        </g>
+      </g>
+
+      <!-- Node 4: AEGIS -->
+      <g transform="translate(0, 225)">
+        <g class="flB">
+          <rect x="0" y="0" width="396" height="54" rx="9" fill="url(#cardBg)" stroke="#A78BFA" stroke-opacity="0.52" stroke-width="1.1"/>
+          <rect x="0" y="0" width="5" height="54" rx="2.5" fill="#A78BFA"/>
+          <circle class="p" cx="22" cy="20" r="3.5" fill="#A78BFA"/>
+          <text x="34" y="24" fill="#F8FAFC" font-size="13.5" font-weight="700" letter-spacing="0.8" class="mono">AEGIS TELEMETRY</text>
+          <text x="34" y="42" fill="#94A3B8" font-size="10.2" class="mono">Digital Twin · Autoencoder · RCA Guard</text>
+          <rect x="298" y="16" width="84" height="22" rx="5" fill="#1F1240" stroke="#A78BFA" stroke-opacity="0.5" stroke-width="0.9"/>
+          <text x="340" y="30.5" fill="#A78BFA" font-size="9.5" font-weight="700" class="mono" text-anchor="middle">2ND PLACE</text>
+        </g>
+      </g>
+
+      <!-- Live Signal Oscilloscope Box (matches waveClip at x=1032,y=384) -->
+      <rect x="0" y="290" width="396" height="40" rx="8" fill="#040814" stroke="#1B2E5C" stroke-width="1.1"/>
+      <text x="14" y="314" fill="#64748B" font-size="9.2" font-weight="700" letter-spacing="1.2" class="mono">PULSE.SYS</text>
+      <line x1="92" y1="298" x2="92" y2="322" stroke="#1E2F60" stroke-width="1"/>
+    </g>
+
+    <!-- Clipped scrolling wave in absolute coords -->
+    <g clip-path="url(#waveClip)">
+      <g class="wave">
+        <path d="M 1024 401 L 1054 401 L 1064 388 L 1074 414 L 1084 393 L 1094 407 L 1104 401 L 1120 401 L 1150 401 L 1160 388 L 1170 414 L 1180 393 L 1190 407 L 1200 401 L 1216 401 L 1246 401 L 1256 388 L 1266 414 L 1276 393 L 1286 407 L 1296 401 L 1312 401 L 1342 401 L 1352 388 L 1362 414 L 1372 393 L 1382 407 L 1392 401 L 1408 401"
+              fill="none" stroke="url(#coreGrad)" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Corner Brackets Inside Bezel -->
+  <path d="M 46 106 L 46 80 L 72 80" fill="none" stroke="#00F5D4" stroke-width="2.2" opacity="0.8"/>
+  <path d="M 1328 80 L 1354 80 L 1354 106" fill="none" stroke="#F15BB5" stroke-width="2.2" opacity="0.8"/>
+  <path d="M 46 412 L 46 438 L 72 438" fill="none" stroke="#00BBF9" stroke-width="2.2" opacity="0.8"/>
+  <path d="M 1328 438 L 1354 438 L 1354 412" fill="none" stroke="#7C3AED" stroke-width="2.2" opacity="0.8"/>
+
+  <!-- Bottom Bezel Metric Strip -->
+  <g transform="translate(38, 469)">
+    <rect x="0" y="0" width="248" height="30" rx="7" fill="#09132E" stroke="#00F5D4" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="124" y="19.5" fill="#00F5D4" font-size="11" font-weight="700" letter-spacing="1.2" text-anchor="middle" class="mono">14 ORIGINAL REPOS</text>
+
+    <rect x="266" y="0" width="248" height="30" rx="7" fill="#09132E" stroke="#00BBF9" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="390" y="19.5" fill="#00BBF9" font-size="11" font-weight="700" letter-spacing="1.2" text-anchor="middle" class="mono">18 GITHUB STARS</text>
+
+    <rect x="532" y="0" width="260" height="30" rx="7" fill="#09132E" stroke="#FFD166" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="662" y="19.5" fill="#FFD166" font-size="11" font-weight="700" letter-spacing="1.2" text-anchor="middle" class="mono">MULTIVERSE '26 WINNER</text>
+
+    <rect x="810" y="0" width="248" height="30" rx="7" fill="#09132E" stroke="#F15BB5" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="934" y="19.5" fill="#F15BB5" font-size="11" font-weight="700" letter-spacing="1.2" text-anchor="middle" class="mono">69 CONTRIBUTIONS</text>
+
+    <rect x="1076" y="0" width="248" height="30" rx="7" fill="#09132E" stroke="#A78BFA" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="1200" y="19.5" fill="#A78BFA" font-size="11" font-weight="700" letter-spacing="1.2" text-anchor="middle" class="mono">100+ EVENTS LED</text>
+  </g>
+</svg>

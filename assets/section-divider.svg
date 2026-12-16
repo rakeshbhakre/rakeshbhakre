@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 26" width="1200" height="26" role="presentation">
+  <defs>
+    <linearGradient id="divGrad" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="1180" y2="0">
+      <stop offset="0%" stop-color="#00F5D4" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#00F5D4" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#00BBF9" stop-opacity="1"/>
+      <stop offset="72%" stop-color="#F15BB5" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#F15BB5" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="dGlow" x="-100%" y="-200%" width="300%" height="500%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      @keyframes pulseD { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
+      @keyframes travel { 0% { transform: translateX(-540px); opacity: 0; } 20%,80% { opacity: 1; } 100% { transform: translateX(540px); opacity: 0; } }
+      .pd { animation: pulseD 2.2s ease-in-out infinite; }
+      .tr { animation: travel 4.5s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; } }
+    </style>
+  </defs>
+  <line x1="20" y1="13" x2="1180" y2="13" stroke="url(#divGrad)" stroke-width="1.6"/>
+  <rect class="tr" x="560" y="11.5" width="80" height="3" rx="1.5" fill="#00F5D4" filter="url(#dGlow)"/>
+  <g class="pd" transform="translate(600,13)">
+    <polygon points="0,-7 7,0 0,7 -7,0" fill="#050816" stroke="#00F5D4" stroke-width="1.8" filter="url(#dGlow)"/>
+    <circle cx="0" cy="0" r="2.2" fill="#F15BB5"/>
+  </g>
+</svg>
